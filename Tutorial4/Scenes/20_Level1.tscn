@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://hgk6t4v6sawf"]
+
+[ext_resource type="Script" uid="uid://b2jw5p7duwc26" path="res://Prefabs/Menus/Scripts/Level1.cs" id="1_aahtj"]
+[ext_resource type="Texture2D" uid="uid://yc6tpxp5e3rd" path="res://icon.svg" id="1_av6gl"]
+[ext_resource type="PackedScene" uid="uid://bwcj4e17rswxu" path="res://Prefabs/Menus/character_select_pfb.tscn" id="2_aahtj"]
+[ext_resource type="PackedScene" uid="uid://cks2nbgr782sj" path="res://Scenes/world.tscn" id="3_tgxph"]
+
+[node name="20_Level1" type="Node2D" node_paths=PackedStringArray("canvasLayers")]
+script = ExtResource("1_aahtj")
+canvasLayers = []
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(407, 94)
+texture = ExtResource("1_av6gl")
+
+[node name="CharacterSelect_PFB" parent="." instance=ExtResource("2_aahtj")]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="World" parent="Control" instance=ExtResource("3_tgxph")]

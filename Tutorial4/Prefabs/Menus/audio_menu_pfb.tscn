@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3dcm0cpx66as"]
+
+[ext_resource type="Script" uid="uid://ck7ybs7nscc3n" path="res://Prefabs/Menus/Scripts/AudioMenu.cs" id="1_anwcn"]
+
+[node name="AudioMenu_PFB" type="CanvasLayer"]
+script = ExtResource("1_anwcn")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "audio settings idfk
+"
+
+[node name="Back" type="Button" parent="Control"]
+layout_mode = 0
+offset_top = 240.0
+offset_right = 45.0
+offset_bottom = 271.0
+text = "Back
+"
+
+[connection signal="button_up" from="Control/Back" to="." method="_on_back_button_button_up"]
