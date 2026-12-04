@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://dijs42wy3pscl"]
+
+[ext_resource type="PackedScene" uid="uid://8b7mf5tfoivq" path="res://Prefabs/NPC's/Goblin/blender/Goblin.glb" id="1_gcgpm"]
+[ext_resource type="Script" uid="uid://duteiy351lgdt" path="res://Prefabs/NPC's/Goblin/GoblinNPC.cs" id="2_j35fe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5j74s"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j35fe"]
+radius = 3.0
+
+[node name="GoblinNPC" groups=["Interactable", "NPC"] instance=ExtResource("1_gcgpm")]
+script = ExtResource("2_j35fe")
+metadata/ID = 1
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/position = Vector3(-2.22045e-16, 0.28872, 9.30489e-10)
+bones/2/rotation = Quaternion(0.240672, -1.7837e-14, 5.73808e-08, 0.970607)
+bones/3/position = Vector3(0.334966, 0.263083, 0.00333208)
+bones/3/rotation = Quaternion(-0.243856, -0.0775763, -0.475067, 0.841919)
+bones/4/position = Vector3(-0.334966, 0.263083, 0.00333195)
+bones/4/rotation = Quaternion(-0.256317, 0.0626626, 0.383738, 0.884941)
+bones/5/rotation = Quaternion(-0.0550372, 0.203446, -0.897961, 0.386325)
+bones/6/rotation = Quaternion(0.269303, 0.0130036, -0.36781, 0.889956)
+bones/8/rotation = Quaternion(0.034701, -0.0223469, 0.991738, -0.121456)
+bones/9/rotation = Quaternion(-0.224058, 0.0334661, -0.132701, 0.964919)
+bones/10/rotation = Quaternion(0.738353, 0.0261847, -0.0407603, 0.672672)
+bones/11/position = Vector3(-0.0806191, 0.40179, -0.0521829)
+bones/11/rotation = Quaternion(-0.0605825, -0.200924, 0.884505, 0.416666)
+bones/14/rotation = Quaternion(-0.034701, -0.0223465, 0.991738, 0.121456)
+bones/15/rotation = Quaternion(-0.224059, -0.0334661, 0.132701, 0.964919)
+bones/16/rotation = Quaternion(0.738353, -0.0261847, 0.04076, 0.672672)
+bones/17/rotation = Quaternion(-0.0783535, 0.702752, 0.702752, -0.0783535)
+bones/18/rotation = Quaternion(0.0196629, 0.706833, -0.706833, -0.0196629)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_5j74s")
+
+[node name="TriggerArea" type="Area3D" parent="." index="3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_j35fe")
+
+[node name="Dialogue" type="Label3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.337, 0)
+visible = false
+billboard = 1
+text = "HELLO!"
+
+[node name="Timer" type="Timer" parent="." index="5"]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="TriggerArea" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="TriggerArea" to="." method="_on_body_exited"]

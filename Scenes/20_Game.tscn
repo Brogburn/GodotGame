@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3 uid="uid://hgk6t4v6sawf"]
+
+[ext_resource type="Script" uid="uid://bh7vb2bsigtno" path="res://Scripts/Main/GameMaster.cs" id="1_1al23"]
+[ext_resource type="PackedScene" uid="uid://dqmmbaxcd26q2" path="res://Prefabs/Characters/frog/frog_PFB.tscn" id="2_1al23"]
+[ext_resource type="PackedScene" uid="uid://cks2nbgr782sj" path="res://Scenes/world.tscn" id="4_mxfkg"]
+[ext_resource type="PackedScene" uid="uid://dijs42wy3pscl" path="res://Prefabs/NPC's/Goblin/goblin_PFB.tscn" id="4_niqo6"]
+
+[node name="20_Game" type="Node2D" node_paths=PackedStringArray("canvasLayers")]
+script = ExtResource("1_1al23")
+canvasLayers = [NodePath("PauseMenu/pauseMenu")]
+
+[node name="Level" type="Node" parent="."]
+
+[node name="World" parent="Level" instance=ExtResource("4_mxfkg")]
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="Frog" parent="Characters" instance=ExtResource("2_1al23")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="PauseMenu" type="Node2D" parent="."]
+visible = false
+
+[node name="pauseMenu" type="CanvasLayer" parent="PauseMenu"]
+visible = false
+
+[node name="Resume" type="Button" parent="PauseMenu/pauseMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_right = 35.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Resume
+"
+
+[node name="Settings" type="Button" parent="PauseMenu/pauseMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -15.5
+offset_right = 35.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings
+"
+
+[node name="Exit Game" type="Button" parent="PauseMenu/pauseMenu"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -43.5
+offset_top = -31.0
+offset_right = 43.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Exit Game
+"
+
+[node name="NPC\'s" type="Node" parent="."]
+
+[node name="Goblin" parent="NPC\'s" instance=ExtResource("4_niqo6")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 46.096, 10.8162, 30.4663)
+
+[connection signal="button_up" from="PauseMenu/pauseMenu/Resume" to="." method="_on_resume_button_button_up"]
+[connection signal="button_up" from="PauseMenu/pauseMenu/Exit Game" to="." method="_on_exit_game_button_button_up"]
